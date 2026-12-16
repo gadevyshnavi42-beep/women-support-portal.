@@ -1,0 +1,163 @@
+{
+ "info": {
+  "name": "Women Support Portal",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "1 Admin login",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('token', pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "2 Get all resources",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/resources",
+    "header": []
+   }
+  },
+  {
+   "name": "3 Add resource",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/resources",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Sample resource\",\n  \"category\": \"Rights\",\n  \"description\": \"A sample description used only for testing.\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('id', pm.response.json()._id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "4 Get one resource",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/resources/{{id}}",
+    "header": []
+   }
+  },
+  {
+   "name": "5 Search and filter",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/resources?search=sample&category=Rights",
+    "header": []
+   }
+  },
+  {
+   "name": "6 Update resource",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/resources/{{id}}",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Updated sample\"\n}"
+    }
+   }
+  },
+  {
+   "name": "7 Delete resource",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/resources/{{id}}",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "8 Add without login (expect 401)",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/resources",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Sample resource\",\n  \"category\": \"Rights\",\n  \"description\": \"A sample description used only for testing.\"\n}"
+    }
+   }
+  }
+ ],
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:5000/api"
+  },
+  {
+   "key": "email",
+   "value": "admin@example.com"
+  },
+  {
+   "key": "password",
+   "value": ""
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "id",
+   "value": ""
+  }
+ ]
+}
