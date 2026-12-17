@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Women Support and Awareness Portal
 A MERN app where visitors browse and search women's rights, schemes, helplines and organizations, and an admin manages them.
 
@@ -72,3 +73,6 @@ Import `postman/collection.json`, set the `email` and `password` collection vari
 - [ ] Fill in the test admin login and AI usage table
 - [ ] Verify every helpline, scheme and link on official sites
 - [ ] If deployment is not possible, record a short video of the app running locally
+=======
+# women-support-portal.
+>>>>>>> a20eafdefd9690f791ea854cf8ad8f059b2fa103
